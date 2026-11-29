@@ -136,6 +136,9 @@ AJUSTES_CSS = '''
 .vn__map { display: inline-block; margin-top: 10px; }
 .ft__aviso { max-width: 78ch; margin: 0 0 18px; color: var(--color-4); font-size: 13px; line-height: 1.5; text-transform: none; letter-spacing: 0; font-family: var(--font-2); }
 .ps__price span { white-space: nowrap; }
+.ps__antes { margin: 0 0 -6px; color: var(--color-4); }
+.ps__antes s { font-size: 1.35em; text-decoration-color: #BA1721; text-decoration-thickness: 2px; margin-left: 4px; }
+.ps__ticket--negro .ps__antes { color: #bdb4b4; }
 /* Celular: El lugar en columna (sin deslizamiento lateral), para que cada foto se vea completa */
 @media (max-width: 760px) {
   [data-8b-live] #venues .vn__stage { position: static; min-height: 0; padding-block: 0; }
@@ -206,7 +209,7 @@ cuerpo = f'''<body>
       <aside class="op__card" aria-label="Entradas">
         <div class="op__card-title">
           <p class="m-text-3">[Preventa abierta]</p>
-          <p class="m-text-6">Entrada General desde $449</p>
+          <p class="m-text-6">Entrada General a $499.99</p>
         </div>
         <a class="m-icon" href="#passes" aria-label="Ver las entradas">{SVG_ICONO}</a>
         <p class="m-text">Los dos días completos, workbook, modelos de cartas y un calendario de 30, 60 y 90 días.</p>
@@ -519,11 +522,7 @@ cuerpo = f'''<body>
   <div class="ps__head">
     <h2 class="ps__title m-text-4" style="--len:8" data-8b-motion="cut" data-8b-enter="90%">Entradas</h2>
     <div class="ps__side">
-      <p class="ps__lead m-text">Las dos entradas incluyen ambos días completos y todo el material. La preventa tiene el mejor precio.</p>
-      <div class="ps__switch" role="group" aria-label="Tipo de precio">
-        <button class="m-btn-2" type="button" aria-pressed="true" data-tier="standard"><span class="m-btn__label">Preventa</span></button>
-        <button class="m-btn-2" type="button" aria-pressed="false" data-tier="concession"><span class="m-btn__label">Precio regular</span></button>
-      </div>
+      <p class="ps__lead m-text">Las dos entradas incluyen ambos días completos y todo el material. Ahora con precio especial.</p>
     </div>
   </div>
   <ul class="ps__list" data-8b-items=":scope > .ps__ticket">
@@ -539,7 +538,8 @@ cuerpo = f'''<body>
         </ul>
       </div>
       <div class="ps__stub m-surface">
-        <p class="ps__price"><span data-tier="standard">$449</span><span data-tier="concession" hidden>$497</span></p>
+        <p class="ps__antes m-text-3">Antes <s>$719.00</s></p>
+        <p class="ps__price"><span>$499.99</span></p>
         <a class="m-btn" href="{mail('Entrada General - Despierta al Capital 2027')}"><span class="m-btn__label">Reservar General</span></a>
       </div>
     </li>
@@ -555,7 +555,8 @@ cuerpo = f'''<body>
         </ul>
       </div>
       <div class="ps__stub m-surface">
-        <p class="ps__price"><span data-tier="standard">$749</span><span data-tier="concession" hidden>$997</span></p>
+        <p class="ps__antes m-text-3">Antes <s>$2,000.00</s></p>
+        <p class="ps__price"><span>$999.99</span></p>
         <a class="m-btn" href="{mail('Entrada VIP - Despierta al Capital 2027')}"><span class="m-btn__label">Reservar VIP</span></a>
       </div>
     </li>
