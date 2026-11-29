@@ -16,9 +16,13 @@ código con licencia MIT: ver `LICENSE-plantilla-8B.txt`. La página se genera c
 | photo-1500916434205-0c77489c6cf7 | Robert Bye | Speaker sorpresa |
 | photo-1570589512625-62f8d9a077a8 | Francisco Delgado | Speaker sorpresa |
 | photo-1518235506717-e1ed3306a89b | Mike Chavarri | Para ti |
-| photo-1750730677501-ad8b286ac97e | Yarenci Hdz | El lugar |
 | photo-1761069234574-3b62f48b7192 | Bradley Andrews | En tren |
 | photo-1600402132684-0ada3eba296a | James | En carro |
+
+## Foto del New York Hall of Science
+"New York Hall of Science" por Ajay Suresh, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/),
+vía Wikimedia Commons: https://commons.wikimedia.org/wiki/File:New_York_Hall_of_Science_(48613180593).jpg
+Se usa en la sección El lugar, cargada en 3840 px.
 
 ## Fotos de Gabriel Solís Moya y logos
 Manual de Identidad Capital Path / Rehobot Strategy Corp.

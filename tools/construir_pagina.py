@@ -27,7 +27,8 @@ AEREA = '1508700759590-0153aa32e79f'       # Manhattan desde arriba al amanecer 
 AVENIDA = '1500916434205-0c77489c6cf7'     # avenida con árboles de día (Robert Bye)
 PEATONES = '1570589512625-62f8d9a077a8'    # personas caminando de día (Francisco Delgado)
 WTC = '1518235506717-e1ed3306a89b'         # skyline con luz dorada desde Hoboken (Mike Chavarri)
-UNISPHERE = '1750730677501-ad8b286ac97e'   # Unisphere, Queens (Yarenci Hdz)
+# Foto del museo: Ajay Suresh, CC BY 2.0, vía Wikimedia Commons (requiere dar crédito)
+NYSCI_FOTO = 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/New_York_Hall_of_Science_%2848613180593%29.jpg/3840px-New_York_Hall_of_Science_%2848613180593%29.jpg'
 TREN = '1761069234574-3b62f48b7192'        # estación elevada del tren en Queens (Bradley Andrews)
 QUEENS = '1600402132684-0ada3eba296a'      # vista de la ciudad de día (James)
 
@@ -362,7 +363,7 @@ cuerpo = f'''<body>
     </div>
     <ul class="vn__track" data-8b-items=":scope > .vn__panel">
       <li class="vn__panel">
-        <figure class="vn__photo"><img src="{ny(UNISPHERE)}" alt="La Unisphere en Flushing Meadows, Queens, a pasos del New York Hall of Science" width="3840" height="2556" loading="lazy"></figure>
+        <figure class="vn__photo"><img src="{NYSCI_FOTO}" alt="Fachada y entrada del New York Hall of Science en Queens, en un día soleado" width="3840" height="2880" loading="lazy"></figure>
         <div class="vn__text">
           <h3 class="m-text-6">New York Hall of Science</h3>
           <p class="m-text-3">47-01 111th St, Queens, NY 11368</p>
@@ -515,7 +516,7 @@ cuerpo = f'''<body>
       <li><a class="m-link" href="https://www.rehobott.com/capitalpath" target="_blank" rel="noopener">Capital Path</a></li>
       <li><a class="m-link" href="{PATROCINIO}" target="_blank" rel="noopener">Patrocinio</a></li>
     </ul>
-    <p>© 2027 Rehobot Strategy Corp. · Fotos: Unsplash · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a></p>
+    <p>© 2027 Rehobot Strategy Corp. · Fotos: Unsplash; New York Hall of Science: <a href="https://commons.wikimedia.org/wiki/File:New_York_Hall_of_Science_(48613180593).jpg" style="color:inherit" target="_blank" rel="noopener">Ajay Suresh</a>, <a href="https://creativecommons.org/licenses/by/2.0/" style="color:inherit" target="_blank" rel="noopener">CC BY 2.0</a> · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a></p>
   </div>
 </footer>
 '''
