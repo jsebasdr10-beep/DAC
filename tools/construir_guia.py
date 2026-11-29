@@ -5,6 +5,7 @@ Contenido tomado de la Guía Oficial y la Guía de Restaurantes de Despierta al 
 actualizado al 6 y 7 de marzo de 2027 y verificado en noviembre de 2026.
 """
 import re
+import mapa_museo
 
 idx = open('index.html', encoding='utf-8').read()
 
@@ -195,6 +196,7 @@ cuerpo = f'''
       <p class="parada__eyebrow m-text-3">El lugar</p>
       <h2 class="parada__title">Cómo llegar al New York Hall of Science</h2>
       <p class="parada__lead m-text">47-01 111th St, Corona, Queens, NY 11368. Al llegar, sigue la señalización del evento para la entrada y el registro. <a class="m-link" href="https://www.google.com/maps/search/?api=1&amp;query=New+York+Hall+of+Science+47-01+111th+St+Queens" target="_blank" rel="noopener">Abrir en Google Maps</a></p>
+      <p style="margin:0 0 30px">{mapa_museo.BOTON}</p>
       <div class="gd-grid" style="--cols:3">
         {card('Metro', 'Tren 7 hasta 111 St', 'Desde la estación caminas unos cuatro bloques hasta el museo.', True)}
         {card('Bus', 'Q23, Q58 y Q48', 'El Q23 y el Q58 paran en Corona Ave y 108th St; el Q48, en 111th St y Roosevelt Ave. Revisa el servicio en tiempo real antes de salir.')}
@@ -334,6 +336,6 @@ cuerpo = f'''
 </main>
 '''
 
-doc = head + CSS + '</head>\n<body>\n' + nav + cuerpo + footer + '\n' + scripts + '\n</body>\n</html>\n'
+doc = head + CSS + '</head>\n<body>\n' + nav + cuerpo + footer + '\n' + mapa_museo.HTML + mapa_museo.JS + scripts + '\n</body>\n</html>\n'
 open('guia.html', 'w', encoding='utf-8').write(doc)
 print('guia.html escrito:', len(doc), 'caracteres')

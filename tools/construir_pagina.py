@@ -95,6 +95,7 @@ assert TOKENS_VIEJOS in s, 'no se encontraron los colores de la plantilla'
 s = s.replace(TOKENS_VIEJOS, TOKENS_NUEVOS)
 
 AJUSTES_CSS = '''
+.fq__mapa { margin: 18px 0 8px; }
 .gb { padding-block: clamp(48px, 8vw, 110px); }
 .gb__card { display: grid; gap: 14px; justify-items: start; padding: clamp(28px, 5vw, 64px); border-radius: var(--radius-1);
   background: linear-gradient(120deg, #940B15 0%, #BA1721 100%); color: #fff; text-decoration: none; }
@@ -152,6 +153,8 @@ s = s[:i_style_end] + AJUSTES_CSS + s[i_style_end:]
 SVG_FLECHA = re.search(r'<p class="op__where m-text-3"><span>Glasgow</span>(<svg.*?</svg>)', s, re.S).group(1)
 SVG_ICONO = re.search(r'<a class="m-icon" href="#submit" aria-label="How to submit a film">(<svg.*?</svg>)</a>', s, re.S).group(1)
 
+import mapa_museo as _mm
+mapa_museo_boton = _mm.BOTON
 cuerpo = f'''<body>
 <!-- navigation: fixed top bar: wordmark, five section links, Get a pass button; hides on scroll down; full-screen phone menu -->
 <header id="site-nav" class="nav" data-8b-section="navigation">
@@ -445,6 +448,7 @@ cuerpo = f'''<body>
   <h2 class="fq__title m-text-4" style="--len:9" data-8b-motion="cut" data-8b-enter="90%">Preguntas</h2>
   <div class="fq__body">
     <p class="fq__note m-text-3">[Antes de reservar]</p>
+    <p class="fq__mapa">{mapa_museo_boton}</p>
     <div class="fq__list" data-8b-items=":scope > .fq__item">
       <details class="fq__item ruled" data-8b-motion="rule" data-8b-enter="95%">
         <summary class="fq__q"><span class="m-text-6">¿Necesito tener buen crédito para ir?</span></summary>
@@ -485,6 +489,10 @@ cuerpo = f'''<body>
       <details class="fq__item ruled" data-8b-motion="rule" data-8b-enter="95%">
         <summary class="fq__q"><span class="m-text-6">¿Qué pasa si llego tarde?</span></summary>
         <p class="fq__a m-text">Puede haber pausas de acceso para no interrumpir las sesiones. Sal con tiempo: el sábado 6 y el domingo 7 de marzo de 2027 se empieza puntual.</p>
+      </details>
+      <details class="fq__item ruled" data-8b-motion="rule" data-8b-enter="95%">
+        <summary class="fq__q"><span class="m-text-6">¿Cómo me ubico dentro del museo?</span></summary>
+        <p class="fq__a m-text">El New York Hall of Science tiene tres niveles y áreas exteriores. Aquí tienes el mapa, y el día del evento la señalización te lleva a las salas. </p><p class="fq__a">{mapa_museo_boton}</p>
       </details>
       <details class="fq__item ruled" data-8b-motion="rule" data-8b-enter="95%">
         <summary class="fq__q"><span class="m-text-6">Vengo de fuera de Nueva York, ¿dónde me quedo y dónde como?</span></summary>
@@ -608,6 +616,10 @@ s = s[:i_body] + cuerpo + s[i_foot:]
 
 # Textos que quedan en los scripts de la plantilla (etiquetas del menú, etc.)
 s = s.replace('aria-label="Main"', 'aria-label="Principal"')
+
+import mapa_museo
+s = s.replace('</head>', mapa_museo.CSS + '</head>', 1)
+s = s.replace('</body>', mapa_museo.HTML + mapa_museo.JS + '</body>', 1)
 
 restos = [w for w in ['Cut Short', 'Glasgow', 'cutshort.example', 'data-8b-placeholder'] if w in s]
 if restos:

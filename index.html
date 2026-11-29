@@ -81,6 +81,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+.fq__mapa { margin: 18px 0 8px; }
 .gb { padding-block: clamp(48px, 8vw, 110px); }
 .gb__card { display: grid; gap: 14px; justify-items: start; padding: clamp(28px, 5vw, 64px); border-radius: var(--radius-1);
   background: linear-gradient(120deg, #940B15 0%, #BA1721 100%); color: #fff; text-decoration: none; }
@@ -653,6 +654,39 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 <script data-8b-part="motion-gate">
 if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
 </script>
+
+<style>
+.mp-abrir { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; border: 0; cursor: pointer;
+  background: #020202; color: #fff; font-family: var(--font-3); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+.mp-abrir:hover { background: #BA1721; }
+.mp-abrir:focus-visible { outline: 3px solid #BA1721; outline-offset: 3px; }
+.mp { padding: 0; border: 0; border-radius: 18px; width: min(980px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); background: #fff; color: #020202; overflow: auto; }
+.mp::backdrop { background: rgba(2,2,2,.72); }
+.mp[open] { animation: mp-in .25s ease-out; }
+@keyframes mp-in { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .mp[open] { animation: none; } }
+.mp__caja { padding: clamp(18px, 3vw, 32px); display: grid; gap: 16px; }
+.mp__cabeza { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+.mp__kicker { color: #BA1721; margin: 0 0 6px; }
+.mp__titulo { margin: 0; font-family: var(--font-1); font-weight: 600; letter-spacing: -0.04em; line-height: 1; font-size: clamp(32px, 5vw, 56px); }
+.mp__cerrar { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E4DFDF; background: #fff; font-size: 26px; line-height: 1; cursor: pointer; color: #020202; }
+.mp__cerrar:hover { border-color: #020202; }
+.mp__tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.mp__tabs button { padding: 9px 14px; border-radius: 999px; border: 1px solid #E4DFDF; background: #fff; color: #020202; cursor: pointer;
+  font-family: var(--font-3); font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase; }
+.mp__tabs button[aria-selected="true"] { background: #BA1721; border-color: #BA1721; color: #fff; }
+.mp__tabs button:focus-visible { outline: 2px solid #020202; outline-offset: 2px; }
+.mp__plano { background: #F3F1F1; border-radius: 12px; padding: clamp(8px, 2vw, 18px); }
+.mp__plano svg { display: block; width: 100%; height: auto; }
+.mp-l { font: 600 17px var(--font-1), Arial, sans-serif; fill: #020202; letter-spacing: -0.01em; }
+.mp-s { font: 500 13px var(--font-1), Arial, sans-serif; fill: #5E5656; }
+.mp-l--claro { fill: #fff; }
+.mp__leyenda { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; color: #5E5656; }
+.mp__leyenda li { display: inline-flex; align-items: center; gap: 8px; }
+.mp__leyenda span { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.mp__nota { margin: 0; color: #5E5656; font-size: 14px; }
+@media (max-width: 560px) { .mp-l { font-size: 28px; } .mp-s { font-size: 19px; } .mp__plano { padding: 4px; } .mp__caja { padding: 18px 14px; } }
+</style>
 </head>
 <body>
 <!-- navigation: fixed top bar: wordmark, five section links, Get a pass button; hides on scroll down; full-screen phone menu -->
@@ -947,6 +981,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <h2 class="fq__title m-text-4" style="--len:9" data-8b-motion="cut" data-8b-enter="90%">Preguntas</h2>
   <div class="fq__body">
     <p class="fq__note m-text-3">Antes de reservar</p>
+    <p class="fq__mapa"><button type="button" class="mp-abrir" data-abrir-mapa><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Ver el mapa del museo</span></button></p>
     <div class="fq__list" data-8b-items=":scope > .fq__item">
       <details class="fq__item ruled" data-8b-motion="rule" data-8b-enter="95%">
         <summary class="fq__q"><span class="m-text-6">¿Necesito tener buen crédito para ir?</span></summary>
@@ -987,6 +1022,10 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <details class="fq__item ruled" data-8b-motion="rule" data-8b-enter="95%">
         <summary class="fq__q"><span class="m-text-6">¿Qué pasa si llego tarde?</span></summary>
         <p class="fq__a m-text">Puede haber pausas de acceso para no interrumpir las sesiones. Sal con tiempo: el sábado 6 y el domingo 7 de marzo de 2027 se empieza puntual.</p>
+      </details>
+      <details class="fq__item ruled" data-8b-motion="rule" data-8b-enter="95%">
+        <summary class="fq__q"><span class="m-text-6">¿Cómo me ubico dentro del museo?</span></summary>
+        <p class="fq__a m-text">El New York Hall of Science tiene tres niveles y áreas exteriores. Aquí tienes el mapa, y el día del evento la señalización te lleva a las salas. </p><p class="fq__a"><button type="button" class="mp-abrir" data-abrir-mapa><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Ver el mapa del museo</span></button></p>
       </details>
       <details class="fq__item ruled" data-8b-motion="rule" data-8b-enter="95%">
         <summary class="fq__q"><span class="m-text-6">Vengo de fuera de Nueva York, ¿dónde me quedo y dónde como?</span></summary>
@@ -1369,6 +1408,112 @@ motionKit.scene("venues", () => {
     const track = stage.querySelector(".vn__track");
     motionKit.measure(() => motionKit.set(room, { "--venues-travel": `${Math.max(0, track.scrollWidth - document.documentElement.clientWidth)}px` })); }
 });
+</script>
+<dialog id="mapa-museo" class="mp" aria-labelledby="mp-titulo"><div class="mp__caja"><header class="mp__cabeza"><div><p class="mp__kicker m-text-3">New York Hall of Science</p><h2 id="mp-titulo" class="mp__titulo">Mapa del museo</h2></div><button type="button" class="mp__cerrar" data-cerrar-mapa aria-label="Cerrar el mapa">×</button></header><div class="mp__tabs" role="tablist" aria-label="Niveles del museo"><button type="button" role="tab" id="mp-tab-calle" aria-controls="mp-p-calle" aria-selected="true">Nivel de calle</button><button type="button" role="tab" id="mp-tab-superior" aria-controls="mp-p-superior" aria-selected="false" tabindex="-1">Nivel superior</button><button type="button" role="tab" id="mp-tab-inferior" aria-controls="mp-p-inferior" aria-selected="false" tabindex="-1">Nivel inferior</button><button type="button" role="tab" id="mp-tab-exterior" aria-controls="mp-p-exterior" aria-selected="false" tabindex="-1">Exteriores</button></div><div class="mp__panel" id="mp-p-calle" role="tabpanel" aria-labelledby="mp-tab-calle"><div class="mp__plano">
+<svg viewBox="0 0 900 600" role="img" aria-labelledby="mp-t-calle">
+  <title id="mp-t-calle">Nivel de calle: ala norte, atrio, pabellón central, galería Volk, rotonda, tienda y café</title>
+  <polygon points="920,250 805,449 575,449 460,250 575,51 805,51" fill="#E4DFDF" opacity=".55"/>
+  <ellipse cx="290" cy="95" rx="95" ry="68" fill="#E4DFDF"/>
+  <rect x="40" y="200" width="330" height="66" rx="6" fill="#fff" stroke="#020202" stroke-width="2"/>
+  <text x="205" y="240" class="mp-l" text-anchor="middle">Ala norte inferior</text>
+  <rect x="370" y="200" width="110" height="66" fill="#fff" stroke="#020202" stroke-width="2"/>
+  <text x="425" y="240" class="mp-l" text-anchor="middle">Atrio</text>
+  <polygon points="875,240 788,392 612,392 525,240 612,88 788,88" fill="#F6D9DB" stroke="#BA1721" stroke-width="2.5"/>
+  <polygon points="800,240 750,327 650,327 600,240 650,153 750,153" fill="#BA1721"/>
+  <text x="700" y="236" class="mp-l mp-l--claro" text-anchor="middle">Pabellón</text>
+  <text x="700" y="258" class="mp-l mp-l--claro" text-anchor="middle">central</text>
+  <polygon points="410,266 450,266 520,452 480,462" fill="#fff" stroke="#020202" stroke-width="2"/>
+  <text x="468" y="360" class="mp-s" text-anchor="middle" transform="rotate(69 468 360)">Galería Volk</text>
+  <circle cx="480" cy="510" r="62" fill="#fff" stroke="#020202" stroke-width="2"/>
+  <text x="480" y="515" class="mp-l" text-anchor="middle">Rotonda</text>
+  <polygon points="545,480 605,470 615,560 555,570" fill="#fff" stroke="#020202" stroke-width="2"/>
+  <text x="580" y="524" class="mp-s" text-anchor="middle">Tienda</text>
+  <ellipse cx="715" cy="505" rx="92" ry="58" fill="#fff" stroke="#020202" stroke-width="2"/>
+  <text x="715" y="510" class="mp-l" text-anchor="middle">Café</text>
+  <g class="mp-norte" transform="translate(850 50)"><circle r="20" fill="none" stroke="#020202" stroke-width="1.5"/><path d="M0 -14 L6 6 L0 2 L-6 6 Z" fill="#020202" transform="rotate(-40)"/><text y="40" class="mp-s" text-anchor="middle">Norte</text></g>
+</svg></div><ul class="mp__leyenda m-text-3"><li><span style="background:#BA1721"></span>Pabellón central</li><li><span style="background:#020202"></span>Ala norte, atrio, rotonda y café</li></ul></div><div class="mp__panel" id="mp-p-superior" role="tabpanel" aria-labelledby="mp-tab-superior" hidden><div class="mp__plano">
+<svg viewBox="0 0 900 600" role="img" aria-labelledby="mp-t-sup">
+  <title id="mp-t-sup">Nivel superior: galería Viscusi, Great Hall, Stellarium, rotonda superior y teatro</title>
+  <polygon points="875,240 788,392 612,392 525,240 612,88 788,88" fill="none" stroke="#CBC4C4" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <rect x="40" y="200" width="440" height="66" rx="6" fill="#fff" stroke="#020202" stroke-width="2"/>
+  <text x="70" y="240" class="mp-s" >Galería Dubin</text>
+  <ellipse cx="300" cy="105" rx="98" ry="78" fill="#CBC4C4" stroke="#020202" stroke-width="2"/>
+  <text x="300" y="110" class="mp-l" text-anchor="middle">Galería Viscusi</text>
+  <path d="M600 170 C 620 120, 680 140, 700 160 C 730 120, 800 130, 805 180 C 860 190, 860 260, 820 270
+           C 830 320, 760 330, 730 300 C 700 340, 630 330, 625 290 C 580 280, 575 210, 600 170 Z"
+        fill="#BA1721" />
+  <text x="715" y="240" class="mp-l mp-l--claro" text-anchor="middle">Great Hall</text>
+  <polygon points="480,266 520,266 575,452 535,462" fill="#fff" stroke="#020202" stroke-width="2"/>
+  <text x="528" y="365" class="mp-s" text-anchor="middle" transform="rotate(73 528 365)">Galería Lecroy</text>
+  <circle cx="640" cy="390" r="46" fill="#fff" stroke="#020202" stroke-width="2"/>
+  <text x="640" y="395" class="mp-s" text-anchor="middle">Stellarium</text>
+  <circle cx="530" cy="520" r="62" fill="#fff" stroke="#020202" stroke-width="2"/>
+  <circle cx="530" cy="520" r="30" fill="#CBC4C4"/>
+  <text x="530" y="600" class="mp-s" text-anchor="middle" dy="-4">Rotonda superior</text>
+  <ellipse cx="715" cy="515" rx="100" ry="62" fill="#020202"/>
+  <text x="715" y="520" class="mp-l mp-l--claro" text-anchor="middle">Teatro</text>
+  <g class="mp-norte" transform="translate(850 50)"><circle r="20" fill="none" stroke="#020202" stroke-width="1.5"/><path d="M0 -14 L6 6 L0 2 L-6 6 Z" fill="#020202" transform="rotate(-40)"/><text y="40" class="mp-s" text-anchor="middle">Norte</text></g>
+</svg></div><ul class="mp__leyenda m-text-3"><li><span style="background:#BA1721"></span>Great Hall</li><li><span style="background:#020202"></span>Teatro</li><li><span style="background:#CBC4C4"></span>Galería Viscusi</li></ul></div><div class="mp__panel" id="mp-p-inferior" role="tabpanel" aria-labelledby="mp-tab-inferior" hidden><div class="mp__plano">
+<svg viewBox="0 0 900 600" role="img" aria-labelledby="mp-t-inf">
+  <title id="mp-t-inf">Nivel inferior: pabellón central con área de demostraciones y dos salas de reuniones</title>
+  <polygon points="720,320 585,554 315,554 180,320 315,86 585,86" fill="#E4DFDF" opacity=".6"/>
+  <rect x="425" y="20" width="60" height="90" fill="#fff" stroke="#020202" stroke-width="2"/>
+  <text x="455" y="70" class="mp-s" text-anchor="middle">Salida</text>
+  <polygon points="330,140 560,120 650,230 640,420 470,470 300,440 280,250" fill="#F6D9DB" stroke="#BA1721" stroke-width="2.5"/>
+  <circle cx="460" cy="300" r="22" fill="#BA1721"/>
+  <text x="460" y="350" class="mp-l" text-anchor="middle">Pabellón central</text>
+  <text x="330" y="220" class="mp-s" >Área demo</text>
+  <polygon points="600,330 660,300 690,320 650,470 590,460" fill="#020202"/>
+  <text x="640" y="395" class="mp-l mp-l--claro" text-anchor="middle">Sala</text>
+  <polygon points="380,450 500,445 505,505 375,510" fill="#020202"/>
+  <text x="440" y="483" class="mp-l mp-l--claro" text-anchor="middle">Sala</text>
+  <g class="mp-norte" transform="translate(850 50)"><circle r="20" fill="none" stroke="#020202" stroke-width="1.5"/><path d="M0 -14 L6 6 L0 2 L-6 6 Z" fill="#020202" transform="rotate(-40)"/><text y="40" class="mp-s" text-anchor="middle">Norte</text></g>
+</svg></div><ul class="mp__leyenda m-text-3"><li><span style="background:#BA1721"></span>Pabellón central</li><li><span style="background:#020202"></span>Salas de reuniones</li></ul></div><div class="mp__panel" id="mp-p-exterior" role="tabpanel" aria-labelledby="mp-tab-exterior" hidden><div class="mp__plano">
+<svg viewBox="0 0 900 600" role="img" aria-labelledby="mp-t-ext">
+  <title id="mp-t-ext">Exteriores: Grand Central Parkway al norte, área de festival, estacionamiento, Rocket Park y terraza</title>
+  <path d="M0 40 C 250 20, 600 10, 900 20" fill="none" stroke="#CBC4C4" stroke-width="22" stroke-linecap="round"/>
+  <text x="330" y="30" class="mp-s" transform="rotate(-2 330 30)">Grand Central Parkway</text>
+  <path d="M250 110 C 300 70, 820 60, 860 80 L 860 230 L 330 250 C 250 240, 220 160, 250 110 Z" fill="#E4DFDF"/>
+  <text x="560" y="170" class="mp-l" text-anchor="middle">Área de festival</text>
+  <circle cx="330" cy="280" r="30" fill="none" stroke="#CBC4C4" stroke-width="10"/>
+  <circle cx="830" cy="280" r="30" fill="none" stroke="#CBC4C4" stroke-width="10"/>
+  <rect x="30" y="250" width="200" height="320" rx="10" fill="#fff" stroke="#020202" stroke-width="2"/>
+  <g stroke="#CBC4C4" stroke-width="2">
+    <line x1="50" y1="275" x2="90" y2="275"/><line x1="50" y1="297" x2="90" y2="297"/><line x1="50" y1="319" x2="90" y2="319"/><line x1="50" y1="341" x2="90" y2="341"/><line x1="50" y1="363" x2="90" y2="363"/><line x1="50" y1="385" x2="90" y2="385"/><line x1="50" y1="407" x2="90" y2="407"/><line x1="50" y1="429" x2="90" y2="429"/><line x1="50" y1="451" x2="90" y2="451"/><line x1="50" y1="473" x2="90" y2="473"/><line x1="50" y1="495" x2="90" y2="495"/><line x1="50" y1="517" x2="90" y2="517"/><line x1="50" y1="539" x2="90" y2="539"/><line x1="115" y1="275" x2="155" y2="275"/><line x1="115" y1="297" x2="155" y2="297"/><line x1="115" y1="319" x2="155" y2="319"/><line x1="115" y1="341" x2="155" y2="341"/><line x1="115" y1="363" x2="155" y2="363"/><line x1="115" y1="385" x2="155" y2="385"/><line x1="115" y1="407" x2="155" y2="407"/><line x1="115" y1="429" x2="155" y2="429"/><line x1="115" y1="451" x2="155" y2="451"/><line x1="115" y1="473" x2="155" y2="473"/><line x1="115" y1="495" x2="155" y2="495"/><line x1="115" y1="517" x2="155" y2="517"/><line x1="115" y1="539" x2="155" y2="539"/><line x1="175" y1="275" x2="215" y2="275"/><line x1="175" y1="297" x2="215" y2="297"/><line x1="175" y1="319" x2="215" y2="319"/><line x1="175" y1="341" x2="215" y2="341"/><line x1="175" y1="363" x2="215" y2="363"/><line x1="175" y1="385" x2="215" y2="385"/><line x1="175" y1="407" x2="215" y2="407"/><line x1="175" y1="429" x2="215" y2="429"/><line x1="175" y1="451" x2="215" y2="451"/><line x1="175" y1="473" x2="215" y2="473"/><line x1="175" y1="495" x2="215" y2="495"/><line x1="175" y1="517" x2="215" y2="517"/><line x1="175" y1="539" x2="215" y2="539"/>
+  </g>
+  <rect x="60" y="395" width="140" height="44" rx="6" fill="#020202"/>
+  <text x="130" y="422" class="mp-s mp-l--claro" text-anchor="middle">Estacionamiento</text>
+  <ellipse cx="450" cy="420" rx="120" ry="70" fill="#CBC4C4"/>
+  <text x="430" y="425" class="mp-l" text-anchor="middle">Rocket Park</text>
+  <rect x="440" y="320" width="170" height="40" fill="#fff" stroke="#020202" stroke-width="2" transform="rotate(-8 525 340)"/>
+  <circle cx="530" cy="300" r="34" fill="#fff" stroke="#020202" stroke-width="2"/>
+  <polygon points="775,380 728,462 632,462 585,380 632,298 728,298" fill="#BA1721"/>
+  <text x="680" y="385" class="mp-l mp-l--claro" text-anchor="middle">Terraza</text>
+  <circle cx="600" cy="490" r="42" fill="#fff" stroke="#020202" stroke-width="2"/>
+  <text x="525" y="345" class="mp-s" text-anchor="middle" transform="rotate(-8 525 345)">Museo</text>
+  <g class="mp-norte" transform="translate(850 500)"><circle r="20" fill="none" stroke="#020202" stroke-width="1.5"/><path d="M0 -14 L6 6 L0 2 L-6 6 Z" fill="#020202" transform="rotate(-40)"/><text y="40" class="mp-s" text-anchor="middle">Norte</text></g>
+</svg></div><ul class="mp__leyenda m-text-3"><li><span style="background:#BA1721"></span>Terraza</li><li><span style="background:#CBC4C4"></span>Rocket Park</li><li><span style="background:#020202"></span>Estacionamiento</li></ul></div><p class="mp__nota m-text">Plano de referencia, simplificado a partir de los planos del museo. El día del evento, la señalización te indica las salas que usamos.</p></div></dialog>
+<script>
+(() => {
+  const dlg = document.getElementById('mapa-museo');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  document.querySelectorAll('[data-abrir-mapa]').forEach(b => b.addEventListener('click', () => dlg.showModal()));
+  dlg.querySelector('[data-cerrar-mapa]').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  const tabs = [...dlg.querySelectorAll('[role="tab"]')];
+  const elegir = t => {
+    tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    t.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => elegir(t));
+    t.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') elegir(tabs[(i + 1) % tabs.length]);
+      if (e.key === 'ArrowLeft') elegir(tabs[(i - 1 + tabs.length) % tabs.length]);
+    });
+  });
+})();
 </script>
 </body>
 </html>
