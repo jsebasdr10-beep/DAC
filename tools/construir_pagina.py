@@ -17,12 +17,19 @@ def ny(photo_id, w=3840, h=None):
     return f'https://images.unsplash.com/photo-{photo_id}?auto=format&fit=crop{size}&q=80'
 
 
-AMANECER = '1518235506717-e1ed3306a89b'   # skyline al atardecer desde Hoboken (Mike Chavarri)
-AUTOPISTA = '1506606401543-2e73709cebb4'  # estelas de luz frente al skyline (Zac Ong)
-EMPIRE = '1511881830150-850572962174'     # Empire State de noche desde arriba (Matt Nelson)
-BROOKLYN = '1496588152823-86ff7695e68f'   # puente de Brooklyn (Luca Bravo)
-UNISPHERE = '1750730677501-ad8b286ac97e'  # Unisphere, Queens (Yarenci Hdz)
-NOCHE = '1767342007060-694d6a7db73f'      # skyline iluminado de noche (Zoshua Colah)
+# Solo fotos de día o de amanecer: el evento habla de despertar.
+EMPIRE_SOL = '1786305898152-5f0b46a3d581'  # Empire State con luz dorada (Theresia Hent)
+RAYO = '1480714378408-67cf0d13bc1b'        # rayo de sol entre los edificios (ben o'bro)
+PASEO = '1643589077029-19657f3654bd'       # persona caminando junto al río en la mañana (Brian Link)
+TORRES = '1610468821995-01ac3640a3a5'      # rascacielos con sol de mañana (Jason Pischke)
+CALLE = '1440330033336-7dcff4630cef'       # calle de Manhattan de día con el Chrysler (Robert Bye)
+AEREA = '1508700759590-0153aa32e79f'       # Manhattan desde arriba al amanecer (Johannes Hurtig)
+AVENIDA = '1500916434205-0c77489c6cf7'     # avenida con árboles de día (Robert Bye)
+PEATONES = '1570589512625-62f8d9a077a8'    # personas caminando de día (Francisco Delgado)
+WTC = '1518235506717-e1ed3306a89b'         # skyline con luz dorada desde Hoboken (Mike Chavarri)
+UNISPHERE = '1750730677501-ad8b286ac97e'   # Unisphere, Queens (Yarenci Hdz)
+TREN = '1761069234574-3b62f48b7192'        # estación elevada del tren en Queens (Bradley Andrews)
+QUEENS = '1600402132684-0ada3eba296a'      # vista de la ciudad de día (James)
 
 EMAIL = 'ndiaz@rehobott.com'
 TEL = '+16314010564'
@@ -55,9 +62,9 @@ cabecera_nueva = f'''<!doctype html>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Despierta al Capital 2027">
 <meta property="og:description" content="Dos días en Nueva York para pasar del crédito al capital. 6 y 7 de marzo de 2027, Queens, NY.">
-<meta property="og:image" content="{ny(AMANECER, 1200, 630)}">
+<meta property="og:image" content="{ny(EMPIRE_SOL, 1200, 630)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%23000000'%2F%3E%3Ctext%20x%3D'32'%20y%3D'45'%20font-family%3D'Arial%2CHelvetica%2Csans-serif'%20font-size%3D'38'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%23BA1721'%3ED%3C%2Ftext%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://images.unsplash.com">
 '''
@@ -65,13 +72,42 @@ i_pre = s.find('<link rel="preconnect" href="https://fonts.gstatic.com"')
 assert i_pre > 0
 s = cabecera_nueva + s[i_pre:]
 
-# Acento de la marca (Manual de Identidad Capital Path): rojo institucional #BA1721
-n = s.count('#ff5b1f')
-s = s.replace('#ff5b1f', '#BA1721')
-assert n >= 1, 'no se encontró el color de acento'
+# Tema claro con los colores de la marca (Manual de Identidad Capital Path):
+# base blanca, texto negro, rojo institucional #BA1721 como acento; el negro queda para toques.
+TOKENS_VIEJOS = '''  --color-1: #000000;
+  --color-2: #ffffff;
+  --color-3: #0f0f0f;
+  --color-4: #a8a8a8;
+  --color-5: #4f4f4f;
+  --color-6: #272727;
+  --color-7: #ff5b1f;'''
+TOKENS_NUEVOS = '''  --color-1: #ffffff;
+  --color-2: #020202;
+  --color-3: #f3f1f1;
+  --color-4: #5e5656;
+  --color-5: #cbc4c4;
+  --color-6: #e4dfdf;
+  --color-7: #BA1721;'''
+assert TOKENS_VIEJOS in s, 'no se encontraron los colores de la plantilla'
+s = s.replace(TOKENS_VIEJOS, TOKENS_NUEVOS)
 
 AJUSTES_CSS = '''
 /* ===== Despierta al Capital: ajustes sobre la plantilla ===== */
+/* Zonas oscuras (toques de negro): mismas variables, en negro */
+.op__second, .st__panel, .ps__ticket--negro, .ft {
+  --color-1: #020202; --color-2: #ffffff; --color-3: #0f0d0d; --color-4: #bdb4b4; --color-5: #5a5050; --color-6: #2c2525;
+  color: var(--color-2);
+}
+.st__panel { background: #020202; }
+.ft { background: #020202; padding-top: var(--space-2); }
+/* Toques de rojo de la marca */
+.op__card { background: linear-gradient(120deg, #940B15 0%, #BA1721 100%); --color-4: #f6d4d6; }
+.op__card .m-icon { background: #ffffff; color: #020202; }
+.ct__panel { --color-2: #ffffff; --color-4: #f6d4d6; --color-6: rgba(255,255,255,.28); --color-1: #940B15; background: linear-gradient(120deg, #940B15 0%, #BA1721 100%); color: #ffffff; }
+.ct__panel .m-link { color: #ffffff; }
+/* La foto se ve a través de "Capital" sobre fondo claro */
+.op-window__word { mix-blend-mode: lighten; }
+.op__title { color: #020202; }
 .m-btn:hover .m-btn__label { color: #ffffff; transition: color .3s; }
 .nav__logo img { display: block; height: 30px; width: auto; }
 .jr__grid--3 { grid-template-columns: repeat(3, 1fr); }
@@ -93,7 +129,7 @@ SVG_ICONO = re.search(r'<a class="m-icon" href="#submit" aria-label="How to subm
 cuerpo = f'''<body>
 <!-- navigation: fixed top bar: wordmark, five section links, Get a pass button; hides on scroll down; full-screen phone menu -->
 <header id="site-nav" class="nav" data-8b-section="navigation">
-  <a class="nav__logo" href="#opening" aria-label="Despierta al Capital, inicio"><img src="assets/web/logo-dac-oscuro.png" alt="Despierta al Capital" width="891" height="323"></a>
+  <a class="nav__logo" href="#opening" aria-label="Despierta al Capital, inicio"><img src="assets/web/logo-dac-claro.png" alt="Despierta al Capital" width="856" height="330"></a>
   <nav aria-label="Principal">
     <ul class="nav__list" id="nav-list">
       <li class="nav__item"><a class="m-link m-text-3" href="#manifesto">El porqué</a></li>
@@ -111,7 +147,7 @@ cuerpo = f'''<body>
 <section id="opening" class="op" data-8b-section="opening">
   <div class="op__stage">
     <div class="op__first">
-      <h1 class="op__title m-text-7" style="--len:20"><span class="op-cut"><span class="op-cut__in">Despierta al</span></span> <span class="op-window"><span class="op-window__in"><img class="op-window__film" src="{ny(AMANECER)}" alt="" width="3840" height="2560" fetchpriority="high"><span class="op-window__word">Capital</span></span></span></h1>
+      <h1 class="op__title m-text-7" style="--len:20"><span class="op-cut"><span class="op-cut__in">Despierta al</span></span> <span class="op-window"><span class="op-window__in"><img class="op-window__film" src="{ny(EMPIRE_SOL)}" alt="" width="3840" height="2560" fetchpriority="high"><span class="op-window__word">Capital</span></span></span></h1>
       <div class="op__info">
         <p class="op__where m-text-3"><span>Queens, NY</span>{SVG_FLECHA}<span>6–7 mar 2027</span></p>
         <ul class="op__strands m-text-3" aria-label="Temas">
@@ -134,7 +170,7 @@ cuerpo = f'''<body>
     </div>
   </div>
   <div class="op__second">
-    <img class="op__film" src="{ny(AMANECER)}" alt="El skyline de Nueva York al atardecer visto desde el otro lado del río Hudson" width="3840" height="2560">
+    <img class="op__film" src="{ny(EMPIRE_SOL)}" alt="El Empire State y Manhattan con la luz dorada de la mañana" width="3840" height="2560">
     <div class="op__second-inner">
       <p class="op__statement m-text-5">El capital es el destino. El crédito es parte del vehículo, y la estrategia define la ruta.</p>
       <aside class="op__card" aria-label="Entradas">
@@ -186,7 +222,7 @@ cuerpo = f'''<body>
         <div class="sel__bar" aria-hidden="true"><span class="sel__fill"></span></div>
         <p class="sel__when m-text-3">[Antes del 6 de marzo]</p>
       </div>
-      <figure class="sel__frame"><img src="{ny(AUTOPISTA)}" alt="Estelas de luz de los carros en una autopista frente al skyline de Nueva York" width="3840" height="2560" loading="lazy"></figure>
+      <figure class="sel__frame"><img src="{ny(PASEO)}" alt="Una persona camina por un paseo junto al río con Manhattan al fondo en la mañana" width="3840" height="2560" loading="lazy"></figure>
     </li>
     <li class="sel__row">
       <div class="sel__meta">
@@ -196,7 +232,7 @@ cuerpo = f'''<body>
         <div class="sel__bar" aria-hidden="true"><span class="sel__fill"></span></div>
         <p class="sel__when m-text-3">[Sábado 6 de marzo · New York Hall of Science]</p>
       </div>
-      <figure class="sel__frame"><img src="{ny(EMPIRE)}" alt="El Empire State iluminado de noche visto desde arriba" width="3840" height="5750" loading="lazy"></figure>
+      <figure class="sel__frame"><img src="{ny(RAYO)}" alt="Un rayo de sol entra entre los edificios de Manhattan al amanecer" width="3840" height="2560" loading="lazy"></figure>
     </li>
     <li class="sel__row">
       <div class="sel__meta">
@@ -206,7 +242,7 @@ cuerpo = f'''<body>
         <div class="sel__bar" aria-hidden="true"><span class="sel__fill"></span></div>
         <p class="sel__when m-text-3">[Domingo 7 de marzo · New York Hall of Science]</p>
       </div>
-      <figure class="sel__frame"><img src="{ny(BROOKLYN)}" alt="Vista panorámica del puente de Brooklyn" width="3840" height="2560" loading="lazy"></figure>
+      <figure class="sel__frame"><img src="{ny(TORRES)}" alt="Rascacielos de Manhattan iluminados por el sol de la mañana" width="3840" height="2560" loading="lazy"></figure>
     </li>
     <li class="sel__row">
       <div class="sel__meta">
@@ -216,7 +252,7 @@ cuerpo = f'''<body>
         <div class="sel__bar" aria-hidden="true"><span class="sel__fill"></span></div>
         <p class="sel__when m-text-3">[Desde el lunes 8 de marzo]</p>
       </div>
-      <figure class="sel__frame"><img src="{ny(NOCHE)}" alt="El skyline de Nueva York iluminado de noche" width="3840" height="1900" loading="lazy"></figure>
+      <figure class="sel__frame"><img src="{ny(CALLE)}" alt="Una calle de Manhattan de día, con el edificio Chrysler al fondo" width="3840" height="2560" loading="lazy"></figure>
     </li>
   </ol>
 </section>
@@ -247,7 +283,7 @@ cuerpo = f'''<body>
   <div class="pr__stage wrap">
     <div class="pr__screen">
       <h2 class="pr__title"><span class="pr__word pr__word--a">Nueva</span> <span class="pr__word pr__word--b">York</span></h2>
-      <figure class="pr__frame"><img src="{ny(NOCHE)}" alt="El skyline de Nueva York iluminado de noche, con reflejos en el agua" width="3840" height="1900" loading="lazy"></figure>
+      <figure class="pr__frame"><img src="{ny(AEREA)}" alt="Manhattan visto desde arriba al amanecer" width="3840" height="2560" loading="lazy"></figure>
     </div>
     <div class="pr__info">
       <p class="pr__when m-text-3">[6 y 7 de marzo de 2027 · Queens, NY]</p>
@@ -274,13 +310,13 @@ cuerpo = f'''<body>
       <p class="jr__quote m-text">Administrador de empresas, especialista en sistemas de calidad y en crédito. Es la voz detrás de Capital Path.</p>
     </li>
     <li class="jr__card">
-      <figure class="jr__photo jr__photo--sorpresa"><img src="{ny(AUTOPISTA, 2880, 3840)}" alt="" width="2880" height="3840" loading="lazy"></figure>
+      <figure class="jr__photo jr__photo--sorpresa"><img src="{ny(AVENIDA, 2880, 3840)}" alt="" width="2880" height="3840" loading="lazy"></figure>
       <p class="m-text-6">Invitado sorpresa</p>
       <p class="jr__role m-text-3">Se anuncia muy pronto</p>
       <p class="jr__quote m-text">Lo presentamos en nuestras redes en las próximas semanas.</p>
     </li>
     <li class="jr__card">
-      <figure class="jr__photo jr__photo--sorpresa"><img src="{ny(EMPIRE, 2880, 3840)}" alt="" width="2880" height="3840" loading="lazy"></figure>
+      <figure class="jr__photo jr__photo--sorpresa"><img src="{ny(PEATONES, 2880, 3840)}" alt="" width="2880" height="3840" loading="lazy"></figure>
       <p class="m-text-6">Invitado sorpresa</p>
       <p class="jr__role m-text-3">Se anuncia muy pronto</p>
       <p class="jr__quote m-text">Una pista: sabe mucho de crédito de negocio y de bancos.</p>
@@ -296,7 +332,7 @@ cuerpo = f'''<body>
       <p class="m-text">No importa cómo esté tu crédito hoy. Una bancarrota, un foreclosure, préstamos estudiantiles atrasados, deudas médicas en colección o cuentas que ni siquiera son tuyas: todo eso tiene un orden para trabajarse. Y si tienes un negocio, o la idea de uno, aquí aprendes a que los bancos lo tomen en serio.</p>
       <a class="m-btn" href="#passes"><span class="m-btn__label">Reservar mi entrada</span></a>
     </div>
-    <figure class="sb__photo" data-8b-motion="gate"><img src="{ny(BROOKLYN)}" alt="El puente de Brooklyn con el Bajo Manhattan detrás" width="3840" height="2560" loading="lazy"></figure>
+    <figure class="sb__photo" data-8b-motion="gate"><img src="{ny(WTC)}" alt="El skyline del Bajo Manhattan con la luz dorada de la mañana" width="3840" height="2560" loading="lazy"></figure>
   </div>
   <ol class="sb__steps" data-8b-items=":scope > .sb__step">
     <li class="sb__step ruled" data-8b-motion="rule" data-8b-enter="95%">
@@ -335,7 +371,7 @@ cuerpo = f'''<body>
         </div>
       </li>
       <li class="vn__panel">
-        <figure class="vn__photo"><img src="{ny(EMPIRE)}" alt="Manhattan de noche con el Empire State iluminado" width="3840" height="5750" loading="lazy"></figure>
+        <figure class="vn__photo"><img src="{ny(TREN)}" alt="Una estación elevada del tren en Queens" width="3840" height="2560" loading="lazy"></figure>
         <div class="vn__text">
           <h3 class="m-text-6">En tren desde Manhattan</h3>
           <p class="m-text-3">Línea 7 · estación 111 St</p>
@@ -343,7 +379,7 @@ cuerpo = f'''<body>
         </div>
       </li>
       <li class="vn__panel">
-        <figure class="vn__photo"><img src="{ny(AUTOPISTA)}" alt="Autopista de noche con el skyline de Nueva York al fondo" width="3840" height="2560" loading="lazy"></figure>
+        <figure class="vn__photo"><img src="{ny(QUEENS)}" alt="Vista de la ciudad de día desde lo alto" width="3840" height="2560" loading="lazy"></figure>
         <div class="vn__text">
           <h3 class="m-text-6">En carro</h3>
           <p class="m-text-3">Flushing Meadows, Queens</p>
@@ -421,7 +457,7 @@ cuerpo = f'''<body>
         <a class="m-btn" href="{mail('Entrada General - Despierta al Capital 2027')}"><span class="m-btn__label">Reservar General</span></a>
       </div>
     </li>
-    <li class="ps__ticket">
+    <li class="ps__ticket ps__ticket--negro">
       <div class="ps__body m-surface">
         <p class="ps__span m-text-3">[Todo lo de General, y más]</p>
         <h3 class="m-text-6">VIP</h3>
