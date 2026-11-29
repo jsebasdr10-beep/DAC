@@ -520,6 +520,9 @@ cuerpo = f'''<body>
 </footer>
 '''
 
+# Sin corchetes en los textos (pedido del cliente)
+cuerpo = re.sub(r'>\[([^\]<]*)\]<', r'>\1<', cuerpo)
+
 i_body = s.find('<body')
 i_foot = s.find('</footer>') + len('</footer>')
 assert i_body > 0 and i_foot > i_body
