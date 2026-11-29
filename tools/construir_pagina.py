@@ -31,6 +31,8 @@ WTC = '1518235506717-e1ed3306a89b'         # skyline con luz dorada desde Hoboke
 NYSCI_FOTO = 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/New_York_Hall_of_Science_%2848613180593%29.jpg/3840px-New_York_Hall_of_Science_%2848613180593%29.jpg'
 TREN = '1761069234574-3b62f48b7192'        # estación elevada del tren en Queens (Bradley Andrews)
 QUEENS = '1600402132684-0ada3eba296a'      # vista de la ciudad de día (James)
+MIAMI = '1506966953602-c20cc11f75e3'       # Miami desde el aire, de día (Ryan Parker)
+RD = '1615305211793-2b62059b8f27'          # calle peatonal de la Zona Colonial, Santo Domingo (Ruddy Corporan)
 
 EMAIL = 'ndiaz@rehobott.com'
 TEL = '+16314010564'
@@ -111,8 +113,11 @@ AJUSTES_CSS = '''
 .op__title { color: #020202; }
 .m-btn:hover .m-btn__label { color: #ffffff; transition: color .3s; }
 .nav__logo img { display: block; height: 30px; width: auto; }
-.jr__grid--3 { grid-template-columns: repeat(3, 1fr); }
-@media (max-width: 760px) { .jr__grid--3 { grid-template-columns: 1fr 1fr; } .jr__grid--3 > .jr__card:first-child { grid-column: 1 / -1; } }
+.jr__grid--5 { grid-template-columns: repeat(5, 1fr); gap: 24px 16px; }
+@media (max-width: 1100px) { .jr__grid--5 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .jr__grid--5 { grid-template-columns: 1fr 1fr; } .jr__grid--5 > .jr__card:first-child { grid-column: 1 / -1; } }
+.jr__photo--lugar { position: relative; }
+.jr__lugar { position: absolute; left: 10px; bottom: 10px; padding: 6px 10px; border-radius: 999px; background: #ffffff; color: #020202; line-height: 1; }
 .jr__photo--sorpresa { position: relative; }
 .jr__photo--sorpresa::after { content: "?"; position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-1); font-weight: 600; font-size: clamp(90px, 12vw, 180px); color: #ffffff; letter-spacing: -0.05em; text-shadow: 0 6px 40px rgba(0,0,0,.55); pointer-events: none; }
 .jr__photo--sorpresa img { filter: brightness(.55) saturate(.8); }
@@ -162,6 +167,7 @@ cuerpo = f'''<body>
         <p class="op__where m-text-3"><span>Queens, NY</span>{SVG_FLECHA}<span>6–7 mar 2027</span></p>
         <ul class="op__strands m-text-3" aria-label="Temas">
           <li>Tu reporte de crédito</li>
+          <li>Disputa guiada en vivo</li>
           <li>Prioridades de cuentas</li>
           <li>Crédito de negocio</li>
           <li>Relación con la banca</li>
@@ -175,7 +181,6 @@ cuerpo = f'''<body>
             <a class="m-link m-text-3" href="#selection">Ver los dos días</a>
           </div>
         </div>
-        <p class="op__edition m-text-3">[Business Experience 2027]</p>
       </div>
     </div>
   </div>
@@ -227,8 +232,8 @@ cuerpo = f'''<body>
     <li class="sel__row">
       <div class="sel__meta">
         <div class="sel__meta-top"><h3 class="m-text-6">Antes de llegar</h3><p class="sel__runtime m-text-3">Preparación</p></div>
-        <p class="sel__by m-text-3">Tu reporte de crédito a mano</p>
-        <p class="sel__logline m-text">Te pediremos tener a mano tu reporte de crédito. Vamos a trabajar con tu situación real, no con ejemplos de libro.</p>
+        <p class="sel__by m-text-3">Reporte de crédito a mano · PC o tablet</p>
+        <p class="sel__logline m-text">Trae tu reporte de crédito a mano y un equipo electrónico, PC o tablet. Vamos a trabajar con tu situación real, no con ejemplos de libro.</p>
         <div class="sel__bar" aria-hidden="true"><span class="sel__fill"></span></div>
         <p class="sel__when m-text-3">[Antes del 6 de marzo]</p>
       </div>
@@ -237,8 +242,8 @@ cuerpo = f'''<body>
     <li class="sel__row">
       <div class="sel__meta">
         <div class="sel__meta-top"><h3 class="m-text-6">Día 1: Despierta</h3><p class="sel__runtime m-text-3">Crédito personal</p></div>
-        <p class="sel__by m-text-3">Lectura guiada · Prioridades · Estructura</p>
-        <p class="sel__logline m-text">El primer día es para ver con claridad. Leemos el reporte juntos, entendemos qué pesa y qué no, y decidimos qué cuentas atender primero. También miramos tu estructura personal y la de tu negocio, porque una afecta a la otra más de lo que parece.</p>
+        <p class="sel__by m-text-3">Lectura guiada · Disputa en vivo · Prioridades</p>
+        <p class="sel__logline m-text">El primer día es para ver con claridad y actuar. Leemos el reporte juntos, cuenta por cuenta, y decidimos qué atender primero. Luego hacemos la disputa guiada en vivo con la estrategia que aplica Rehobot: identificamos la información inexacta, preparas una carta para cada buró (Equifax, Experian y TransUnion), revisamos qué consultas vale la pena disputar y sales con tus cartas listas para enviar por correo certificado, con el calendario de las siguientes rondas. También miramos tu estructura personal y la de tu negocio, porque una afecta a la otra más de lo que parece.</p>
         <div class="sel__bar" aria-hidden="true"><span class="sel__fill"></span></div>
         <p class="sel__when m-text-3">[Sábado 6 de marzo · New York Hall of Science]</p>
       </div>
@@ -272,11 +277,12 @@ cuerpo = f'''<body>
   <div class="st__panel m-surface">
     <div class="st__head">
       <h2 class="st__title m-text-3">Temas</h2>
-      <p class="st__lead m-text-2">Ocho conversaciones en dos días, todas con tu propia información sobre la mesa.</p>
+      <p class="st__lead m-text-2">Nueve conversaciones en dos días, todas con tu propia información sobre la mesa.</p>
       <p class="st__note m-text-3">[Lo que vamos a trabajar]</p>
     </div>
-    <ul class="st__list" data-8b-items=":scope > .st__item" data-8b-fixed="8">
+    <ul class="st__list" data-8b-items=":scope > .st__item" data-8b-fixed="9">
       <li class="st__item"><span class="st__cut"><span class="st__name">Lectura guiada del reporte</span></span><span class="st__days m-text-3">[Día 1]</span></li>
+      <li class="st__item"><span class="st__cut"><span class="st__name">Disputa guiada en vivo</span></span><span class="st__days m-text-3">[Día 1]</span></li>
       <li class="st__item"><span class="st__cut"><span class="st__name">Prioridades de cuentas</span></span><span class="st__days m-text-3">[Día 1]</span></li>
       <li class="st__item"><span class="st__cut"><span class="st__name">Estructura personal</span></span><span class="st__days m-text-3">[Día 1]</span></li>
       <li class="st__item"><span class="st__cut"><span class="st__name">Conexiones con la industria</span></span><span class="st__days m-text-3">[Día 1]</span></li>
@@ -310,9 +316,9 @@ cuerpo = f'''<body>
 <section id="jury" class="jr wrap" data-8b-section="jury">
   <div class="jr__head">
     <h2 class="jr__title m-text-4" style="--len:8" data-8b-motion="cut" data-8b-enter="90%">Speakers</h2>
-    <p class="jr__lead m-text-2">Gente que ha estado del otro lado del escritorio del banco, y que habla claro. Dos invitados se anuncian muy pronto.</p>
+    <p class="jr__lead m-text-2">Gente que ha estado del otro lado del escritorio del banco, y que habla claro. Llegan invitados desde Nueva York, Florida y República Dominicana, y uno más que se anuncia muy pronto.</p>
   </div>
-  <ul class="jr__grid jr__grid--3" data-8b-items=":scope > .jr__card">
+  <ul class="jr__grid jr__grid--5" data-8b-items=":scope > .jr__card">
     <li class="jr__card">
       <figure class="jr__photo"><img src="assets/web/gabriel-speaker.jpg" alt="Gabriel Solís Moya de pie, con chaqueta oscura" width="640" height="800" loading="lazy"></figure>
       <p class="m-text-6">Gabriel Solís Moya</p>
@@ -320,13 +326,25 @@ cuerpo = f'''<body>
       <p class="jr__quote m-text">Administrador de empresas, especialista en sistemas de calidad y en crédito. Es la voz detrás de Capital Path.</p>
     </li>
     <li class="jr__card">
-      <figure class="jr__photo jr__photo--sorpresa"><img src="{ny(AVENIDA, 2880, 3840)}" alt="" width="2880" height="3840" loading="lazy"></figure>
-      <p class="m-text-6">Invitado sorpresa</p>
-      <p class="jr__role m-text-3">Se anuncia muy pronto</p>
-      <p class="jr__quote m-text">Lo presentamos en nuestras redes en las próximas semanas.</p>
+      <figure class="jr__photo jr__photo--lugar"><img src="{ny(CALLE, 2880, 3840)}" alt="Una calle de Manhattan de día" width="2880" height="3840" loading="lazy"><figcaption class="jr__lugar m-text-3">Nueva York</figcaption></figure>
+      <p class="m-text-6">Invitado especial</p>
+      <p class="jr__role m-text-3">Desde Nueva York</p>
+      <p class="jr__quote m-text">Lo presentamos muy pronto en nuestras redes.</p>
     </li>
     <li class="jr__card">
-      <figure class="jr__photo jr__photo--sorpresa"><img src="{ny(PEATONES, 2880, 3840)}" alt="" width="2880" height="3840" loading="lazy"></figure>
+      <figure class="jr__photo jr__photo--lugar"><img src="{ny(MIAMI, 2880, 3840)}" alt="Miami desde el aire, de día" width="2880" height="3840" loading="lazy"><figcaption class="jr__lugar m-text-3">Florida</figcaption></figure>
+      <p class="m-text-6">Invitado especial</p>
+      <p class="jr__role m-text-3">Desde Florida</p>
+      <p class="jr__quote m-text">Lo presentamos muy pronto en nuestras redes.</p>
+    </li>
+    <li class="jr__card">
+      <figure class="jr__photo jr__photo--lugar"><img src="{ny(RD, 2880, 3840)}" alt="Una calle peatonal de la Zona Colonial de Santo Domingo, de día" width="2880" height="3840" loading="lazy"><figcaption class="jr__lugar m-text-3">República Dominicana</figcaption></figure>
+      <p class="m-text-6">Invitado especial</p>
+      <p class="jr__role m-text-3">Desde República Dominicana</p>
+      <p class="jr__quote m-text">Lo presentamos muy pronto en nuestras redes.</p>
+    </li>
+    <li class="jr__card">
+      <figure class="jr__photo jr__photo--sorpresa"><img src="{ny(AVENIDA, 2880, 3840)}" alt="" width="2880" height="3840" loading="lazy"></figure>
       <p class="m-text-6">Invitado sorpresa</p>
       <p class="jr__role m-text-3">Se anuncia muy pronto</p>
       <p class="jr__quote m-text">Una pista: sabe mucho de crédito de negocio y de bancos.</p>
@@ -353,7 +371,7 @@ cuerpo = f'''<body>
     <li class="sb__step ruled" data-8b-motion="rule" data-8b-enter="95%">
       <p class="sb__num m-text-3">Paso 2 · Antes del 6 de marzo</p>
       <h3 class="m-text-6">Prepara tu reporte</h3>
-      <p class="m-text">Ten a mano tu reporte de crédito y, si tienes negocio, la información básica de la empresa.</p>
+      <p class="m-text">Ten a mano tu reporte de crédito, trae tu PC o tablet y, si tienes negocio, la información básica de la empresa.</p>
     </li>
     <li class="sb__step ruled" data-8b-motion="rule" data-8b-enter="95%">
       <p class="sb__num m-text-3">Paso 3 · 6 y 7 de marzo</p>
@@ -412,7 +430,7 @@ cuerpo = f'''<body>
       </details>
       <details class="fq__item ruled" data-8b-motion="rule" data-8b-enter="95%">
         <summary class="fq__q"><span class="m-text-6">¿Esto es un servicio de credit repair?</span></summary>
-        <p class="fq__a m-text">No. Es una experiencia de dos días para que entiendas tu situación y salgas con un plan propio. Tú decides qué hacer con él.</p>
+        <p class="fq__a m-text">No hacemos las disputas por ti. En el evento te guiamos para que tú prepares y envíes las tuyas, con tu propia información, y salgas con un plan propio.</p>
       </details>
       <details class="fq__item ruled" data-8b-motion="rule" data-8b-enter="95%">
         <summary class="fq__q"><span class="m-text-6">¿Me garantizan que suba mi score o que me aprueben un préstamo?</span></summary>
@@ -420,7 +438,7 @@ cuerpo = f'''<body>
       </details>
       <details class="fq__item ruled" data-8b-motion="rule" data-8b-enter="95%">
         <summary class="fq__q"><span class="m-text-6">¿Qué debo llevar?</span></summary>
-        <p class="fq__a m-text">Tu reporte de crédito, o acceso a él desde el teléfono, algo para escribir y, si tienes negocio, la información básica de la empresa.</p>
+        <p class="fq__a m-text">Tu reporte de crédito a mano, un equipo electrónico (PC o tablet) y, si tienes negocio, la información básica de la empresa.</p>
       </details>
       <details class="fq__item ruled" data-8b-motion="rule" data-8b-enter="95%">
         <summary class="fq__q"><span class="m-text-6">¿Puedo ir solo a un día?</span></summary>
