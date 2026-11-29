@@ -11,10 +11,11 @@ código con licencia MIT: ver `LICENSE-plantilla-8B.txt`. La página se genera c
 | photo-1643589077029-19657f3654bd | Brian Link | Antes de llegar |
 | photo-1480714378408-67cf0d13bc1b | ben o'bro | Día 1 |
 | photo-1610468821995-01ac3640a3a5 | Jason Pischke | Día 2 |
-| photo-1440330033336-7dcff4630cef | Robert Bye | El lunes |
+| photo-1440330033336-7dcff4630cef | Robert Bye | El lunes, invitado desde Nueva York |
+| photo-1506966953602-c20cc11f75e3 | Ryan Parker | Invitado desde Florida (Miami) |
+| photo-1615305211793-2b62059b8f27 | Ruddy Corporan | Invitado desde República Dominicana (Santo Domingo) |
 | photo-1508700759590-0153aa32e79f | Johannes Hurtig | Nueva York |
 | photo-1500916434205-0c77489c6cf7 | Robert Bye | Speaker sorpresa |
-| photo-1570589512625-62f8d9a077a8 | Francisco Delgado | Speaker sorpresa |
 | photo-1518235506717-e1ed3306a89b | Mike Chavarri | Para ti |
 | photo-1761069234574-3b62f48b7192 | Bradley Andrews | En tren |
 | photo-1600402132684-0ada3eba296a | James | En carro |

@@ -117,7 +117,7 @@ AJUSTES_CSS = '''
 @media (max-width: 1100px) { .jr__grid--5 { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 760px) { .jr__grid--5 { grid-template-columns: 1fr 1fr; } .jr__grid--5 > .jr__card:first-child { grid-column: 1 / -1; } }
 .jr__photo--lugar { position: relative; }
-.jr__lugar { position: absolute; left: 10px; bottom: 10px; padding: 6px 10px; border-radius: 999px; background: #ffffff; color: #020202; line-height: 1; }
+.jr__lugar { white-space: nowrap; position: absolute; left: 10px; bottom: 10px; padding: 6px 10px; border-radius: 999px; background: #ffffff; color: #020202; line-height: 1; }
 .jr__photo--sorpresa { position: relative; }
 .jr__photo--sorpresa::after { content: "?"; position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-1); font-weight: 600; font-size: clamp(90px, 12vw, 180px); color: #ffffff; letter-spacing: -0.05em; text-shadow: 0 6px 40px rgba(0,0,0,.55); pointer-events: none; }
 .jr__photo--sorpresa img { filter: brightness(.55) saturate(.8); }
@@ -338,7 +338,7 @@ cuerpo = f'''<body>
       <p class="jr__quote m-text">Lo presentamos muy pronto en nuestras redes.</p>
     </li>
     <li class="jr__card">
-      <figure class="jr__photo jr__photo--lugar"><img src="{ny(RD, 2880, 3840)}" alt="Una calle peatonal de la Zona Colonial de Santo Domingo, de día" width="2880" height="3840" loading="lazy"><figcaption class="jr__lugar m-text-3">República Dominicana</figcaption></figure>
+      <figure class="jr__photo jr__photo--lugar"><img src="{ny(RD, 2880, 3840)}" alt="Una calle peatonal de la Zona Colonial de Santo Domingo, de día" width="2880" height="3840" loading="lazy"><figcaption class="jr__lugar m-text-3">RD</figcaption></figure>
       <p class="m-text-6">Invitado especial</p>
       <p class="jr__role m-text-3">Desde República Dominicana</p>
       <p class="jr__quote m-text">Lo presentamos muy pronto en nuestras redes.</p>
