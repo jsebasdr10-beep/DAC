@@ -119,6 +119,15 @@ AJUSTES_CSS = '''
 .vn__map { display: inline-block; margin-top: 10px; }
 .ft__aviso { max-width: 78ch; margin: 0 0 18px; color: var(--color-4); font-size: 13px; line-height: 1.5; text-transform: none; letter-spacing: 0; font-family: var(--font-2); }
 .ps__price span { white-space: nowrap; }
+/* Celular: El lugar en columna (sin deslizamiento lateral), para que cada foto se vea completa */
+@media (max-width: 760px) {
+  [data-8b-live] #venues .vn__stage { position: static; min-height: 0; padding-block: 0; }
+  [data-8b-live] #venues .vn-stage-room > .vn-stage-room-space { height: 0; }
+  [data-8b-live] #venues .vn__track { display: grid; grid-template-columns: 1fr; gap: 32px; width: auto; animation: none; transform: none; }
+  [data-8b-live] #venues .vn__panel { width: auto; }
+  [data-8b-live] #venues .vn__track > .vn__panel > .vn__photo > img { animation: none; transform: none; scale: 1; }
+  #venues .vn__photo img { transform: none; }
+}
 '''
 i_style_end = s.find('</style>')
 s = s[:i_style_end] + AJUSTES_CSS + s[i_style_end:]
