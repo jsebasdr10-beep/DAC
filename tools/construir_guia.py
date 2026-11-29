@@ -210,7 +210,7 @@ cuerpo = f'''
       <div class="gd-grid" style="--cols:3">
         {card('Imprescindible', 'Tu reporte de crédito', 'A mano y actualizado. Es la base de la lectura guiada y de la disputa en vivo.', True)}
         {card('Imprescindible', 'Computadora o tablet + cargador', 'Lista para trabajar: batería, actualizaciones, navegador y acceso a tu correo.', True)}
-        {card('', '¿No tienes computadora?', 'Puedes pedir una con el formulario que viene en el registro del evento. La disponibilidad es limitada y hay que reservarla con tiempo.')}
+        {card('', '¿No tienes computadora?', 'Escríbenos antes del evento a ndiaz@rehobott.com y te orientamos.')}
         {card('', 'Boleto digital', 'Descárgalo antes de llegar y sube el brillo de la pantalla para escanear el QR.')}
         {card('', 'Identificación', 'Vigente, con foto y con el mismo nombre de tu registro.')}
         {card('', 'Tu contacto profesional', 'LinkedIn, Instagram o una tarjeta digital con QR para convertir contactos en relaciones.')}

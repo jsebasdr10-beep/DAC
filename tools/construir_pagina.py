@@ -95,6 +95,17 @@ assert TOKENS_VIEJOS in s, 'no se encontraron los colores de la plantilla'
 s = s.replace(TOKENS_VIEJOS, TOKENS_NUEVOS)
 
 AJUSTES_CSS = '''
+.gb { padding-block: clamp(48px, 8vw, 110px); }
+.gb__card { display: grid; gap: 14px; justify-items: start; padding: clamp(28px, 5vw, 64px); border-radius: var(--radius-1);
+  background: linear-gradient(120deg, #940B15 0%, #BA1721 100%); color: #fff; text-decoration: none; }
+.gb__kicker { opacity: .85; }
+.gb__title { font-family: var(--font-1); font-weight: 600; letter-spacing: -0.045em; line-height: .95; font-size: clamp(44px, 9vw, 128px); }
+.gb__text { max-width: 36em; }
+.gb__btn { margin-top: 8px; display: inline-block; padding: 14px 26px; border-radius: 999px; background: #fff; color: #020202;
+  font-family: var(--font-3); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; transition: transform .2s; }
+.gb__card:hover .gb__btn, .gb__card:focus-visible .gb__btn { transform: translateX(4px); }
+.gb__card:focus-visible { outline: 3px solid #020202; outline-offset: 4px; }
+
 /* ===== Despierta al Capital: ajustes sobre la plantilla ===== */
 /* Zonas oscuras (toques de negro): mismas variables, en negro */
 .op__second, .st__panel, .ps__ticket--negro, .ft {
@@ -419,6 +430,16 @@ cuerpo = f'''<body>
   </div>
 </section>
 
+<!-- guía: acceso destacado a la guía del evento -->
+<section id="guia" class="gb wrap" aria-labelledby="gb-titulo">
+  <a class="gb__card" href="guia.html">
+    <span class="gb__kicker m-text-3">Para quienes vienen de lejos</span>
+    <span id="gb-titulo" class="gb__title">Guía del evento</span>
+    <span class="gb__text m-text">Aeropuertos, hoteles cerca del lugar, cómo llegar, qué traer, el clima de marzo y dónde comer en Queens. Todo en una ruta paso a paso.</span>
+    <span class="gb__btn">Abrir la guía</span>
+  </a>
+</section>
+
 <!-- faq: questions in native details elements -->
 <section id="faq" class="fq wrap" data-8b-section="faq">
   <h2 class="fq__title m-text-4" style="--len:9" data-8b-motion="cut" data-8b-enter="90%">Preguntas</h2>
@@ -443,7 +464,7 @@ cuerpo = f'''<body>
       </details>
       <details class="fq__item ruled" data-8b-motion="rule" data-8b-enter="95%">
         <summary class="fq__q"><span class="m-text-6">¿No tengo computadora, qué hago?</span></summary>
-        <p class="fq__a m-text">Puedes pedir una con el formulario que viene en el registro del evento. La disponibilidad es limitada, así que resérvala con tiempo.</p>
+        <p class="fq__a m-text">Escríbenos antes del evento a <a class="m-link" href="mailto:ndiaz@rehobott.com">ndiaz@rehobott.com</a> y te orientamos.</p>
       </details>
       <details class="fq__item ruled" data-8b-motion="rule" data-8b-enter="95%">
         <summary class="fq__q"><span class="m-text-6">¿Qué necesito para entrar?</span></summary>
