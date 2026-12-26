@@ -137,6 +137,8 @@ AJUSTES_CSS = '''
 .ft__aviso { max-width: 78ch; margin: 0 0 18px; color: var(--color-4); font-size: 13px; line-height: 1.5; text-transform: none; letter-spacing: 0; font-family: var(--font-2); }
 .ps__price span { white-space: nowrap; }
 .ps__antes { margin: 0 0 -6px; color: var(--color-4); }
+.ps__eb { margin: 0; display: inline-block; justify-self: start; align-self: start; padding: 6px 12px; border-radius: 999px; background: #BA1721; color: #fff; white-space: nowrap; }
+[data-eb][hidden], [data-reg][hidden] { display: none !important; }
 .ps__antes s { font-size: 1.35em; text-decoration-color: #BA1721; text-decoration-thickness: 2px; margin-left: 4px; }
 .ps__ticket--negro .ps__antes { color: #bdb4b4; }
 /* Celular: El lugar en columna (sin deslizamiento lateral), para que cada foto se vea completa */
@@ -209,7 +211,7 @@ cuerpo = f'''<body>
       <aside class="op__card" aria-label="Entradas">
         <div class="op__card-title">
           <p class="m-text-3">[Preventa abierta]</p>
-          <p class="m-text-6">Entrada General a $499.99</p>
+          <p class="m-text-6" data-eb>Early bird: General a $399 hasta el 5 de enero</p><p class="m-text-6" data-reg hidden>Entrada General a $599.99</p>
         </div>
         <a class="m-icon" href="#passes" aria-label="Ver las entradas">{SVG_ICONO}</a>
         <p class="m-text">Los dos días completos, workbook, modelos de cartas y un calendario de 30, 60 y 90 días.</p>
@@ -522,7 +524,7 @@ cuerpo = f'''<body>
   <div class="ps__head">
     <h2 class="ps__title m-text-4" style="--len:8" data-8b-motion="cut" data-8b-enter="90%">Entradas</h2>
     <div class="ps__side">
-      <p class="ps__lead m-text">Las dos entradas incluyen ambos días completos y todo el material. Ahora con precio especial.</p>
+      <p class="ps__lead m-text">Las dos entradas incluyen ambos días completos y todo el material. <span data-eb>Precio early bird hasta el 5 de enero de 2027.</span></p>
     </div>
   </div>
   <ul class="ps__list" data-8b-items=":scope > .ps__ticket">
@@ -538,8 +540,9 @@ cuerpo = f'''<body>
         </ul>
       </div>
       <div class="ps__stub m-surface">
-        <p class="ps__antes m-text-3">Antes <s>$719.00</s></p>
-        <p class="ps__price"><span>$499.99</span></p>
+        <p class="ps__eb m-text-3" data-eb>Early bird · hasta el 5 de enero</p>
+        <p class="ps__antes m-text-3" data-eb>Precio regular <s>$599.99</s></p>
+        <p class="ps__price"><span data-eb>$399</span><span data-reg hidden>$599.99</span></p>
         <a class="m-btn" href="{mail('Entrada General - Despierta al Capital 2027')}"><span class="m-btn__label">Reservar General</span></a>
       </div>
     </li>
@@ -555,8 +558,9 @@ cuerpo = f'''<body>
         </ul>
       </div>
       <div class="ps__stub m-surface">
-        <p class="ps__antes m-text-3">Antes <s>$2,000.00</s></p>
-        <p class="ps__price"><span>$999.99</span></p>
+        <p class="ps__eb m-text-3" data-eb>Early bird · hasta el 5 de enero</p>
+        <p class="ps__antes m-text-3" data-eb>Precio regular <s>$999.99</s></p>
+        <p class="ps__price"><span data-eb>$699</span><span data-reg hidden>$999.99</span></p>
         <a class="m-btn" href="{mail('Entrada VIP - Despierta al Capital 2027')}"><span class="m-btn__label">Reservar VIP</span></a>
       </div>
     </li>
@@ -620,7 +624,16 @@ s = s.replace('aria-label="Main"', 'aria-label="Principal"')
 
 import mapa_museo
 s = s.replace('</head>', mapa_museo.CSS + '</head>', 1)
-s = s.replace('</body>', mapa_museo.HTML + mapa_museo.JS + '</body>', 1)
+PRECIO_JS = '''<script>
+(() => {
+  // Early bird hasta el 5 de enero de 2027 (hora de Nueva York). Desde el 6 se muestra el precio regular.
+  if (Date.now() < new Date('2027-01-06T00:00:00-05:00').getTime()) return;
+  document.querySelectorAll('[data-eb]').forEach(e => { e.hidden = true; });
+  document.querySelectorAll('[data-reg]').forEach(e => { e.hidden = false; });
+})();
+</script>
+'''
+s = s.replace('</body>', mapa_museo.HTML + mapa_museo.JS + PRECIO_JS + '</body>', 1)
 
 restos = [w for w in ['Cut Short', 'Glasgow', 'cutshort.example', 'data-8b-placeholder'] if w in s]
 if restos:
