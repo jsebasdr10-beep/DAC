@@ -524,7 +524,7 @@ cuerpo = f'''<body>
   <div class="ps__head">
     <h2 class="ps__title m-text-4" style="--len:8" data-8b-motion="cut" data-8b-enter="90%">Entradas</h2>
     <div class="ps__side">
-      <p class="ps__lead m-text">Las dos entradas incluyen ambos días completos y todo el material. <span data-eb>Precio early bird hasta el 5 de enero de 2027.</span></p>
+      <p class="ps__lead m-text">Las dos entradas incluyen ambos días completos y todo el material. <span data-eb>Precio early bird hasta el 5 de enero de 2027.</span> Los impuestos de venta se suman al pagar.</p>
     </div>
   </div>
   <ul class="ps__list" data-8b-items=":scope > .ps__ticket">
@@ -543,7 +543,7 @@ cuerpo = f'''<body>
         <p class="ps__eb m-text-3" data-eb>Early bird · hasta el 5 de enero</p>
         <p class="ps__antes m-text-3" data-eb>Precio regular <s>$599.99</s></p>
         <p class="ps__price"><span data-eb>$399</span><span data-reg hidden>$599.99</span></p>
-        <a class="m-btn" href="{mail('Entrada General - Despierta al Capital 2027')}"><span class="m-btn__label">Reservar General</span></a>
+        <a class="m-btn" href="https://buy.stripe.com/dRmbJ2goXbtQ4P59TVa7C0v" data-href-reg="https://buy.stripe.com/9B6cN60pZapMepF5DFa7C0x" target="_blank" rel="noopener"><span class="m-btn__label">Reservar General</span></a>
       </div>
     </li>
     <li class="ps__ticket ps__ticket--negro">
@@ -561,7 +561,7 @@ cuerpo = f'''<body>
         <p class="ps__eb m-text-3" data-eb>Early bird · hasta el 5 de enero</p>
         <p class="ps__antes m-text-3" data-eb>Precio regular <s>$999.99</s></p>
         <p class="ps__price"><span data-eb>$699</span><span data-reg hidden>$999.99</span></p>
-        <a class="m-btn" href="{mail('Entrada VIP - Despierta al Capital 2027')}"><span class="m-btn__label">Reservar VIP</span></a>
+        <a class="m-btn" href="https://buy.stripe.com/bJe8wQegP8hEgxNfefa7C0w" data-href-reg="https://buy.stripe.com/eVq14o1u38hE5T9d67a7C0y" target="_blank" rel="noopener"><span class="m-btn__label">Reservar VIP</span></a>
       </div>
     </li>
   </ul>
@@ -630,6 +630,7 @@ PRECIO_JS = '''<script>
   if (Date.now() < new Date('2027-01-06T00:00:00-05:00').getTime()) return;
   document.querySelectorAll('[data-eb]').forEach(e => { e.hidden = true; });
   document.querySelectorAll('[data-reg]').forEach(e => { e.hidden = false; });
+  document.querySelectorAll('[data-href-reg]').forEach(a => { a.href = a.dataset.hrefReg; });
 })();
 </script>
 '''
