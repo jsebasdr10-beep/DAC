@@ -1,0 +1,8 @@
+# Archivos del repositorio que NO deben publicarse en el sitio.
+# (Antes, el código del generador en /tools/ se podía descargar desde la web.)
+tools/
+*.py
+__pycache__/
+SECURITY*.md
+INCIDENT_RESPONSE.md
+.github/
