@@ -164,7 +164,7 @@ mapa_museo_boton = _mm.BOTON
 cuerpo = f'''<body>
 <!-- navigation: fixed top bar: wordmark, five section links, Get a pass button; hides on scroll down; full-screen phone menu -->
 <header id="site-nav" class="nav" data-8b-section="navigation">
-  <a class="nav__logo" href="#opening" aria-label="Despierta al Capital, inicio"><img src="assets/web/logo-dac-claro.png" alt="Despierta al Capital" width="1000" height="438"></a>
+  <a class="nav__logo" href="#opening" aria-label="Despierta al Capital, inicio"><img src="assets/web/logo-dac-2027.png" alt="Despierta al Capital" width="1000" height="438"></a>
   <nav aria-label="Principal">
     <ul class="nav__list" id="nav-list">
       <li class="nav__item"><a class="m-link m-text-3" href="#manifesto">El porqué</a></li>
