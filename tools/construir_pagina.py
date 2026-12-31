@@ -68,7 +68,8 @@ cabecera_nueva = f'''<!doctype html>
 <meta property="og:image" content="{ny(EMPIRE_SOL, 1200, 630)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%23000000'%2F%3E%3Ctext%20x%3D'32'%20y%3D'45'%20font-family%3D'Arial%2CHelvetica%2Csans-serif'%20font-size%3D'38'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%23BA1721'%3ED%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="icon" href="assets/web/favicon-dac.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/web/favicon-dac.png">
 <link rel="preconnect" href="https://images.unsplash.com">
 '''
 i_pre = s.find('<link rel="preconnect" href="https://fonts.gstatic.com"')
@@ -124,7 +125,7 @@ AJUSTES_CSS = '''
 .op-window__word { mix-blend-mode: lighten; }
 .op__title { color: #020202; }
 .m-btn:hover .m-btn__label { color: #ffffff; transition: color .3s; }
-.nav__logo img { display: block; height: 30px; width: auto; }
+.nav__logo img { display: block; height: 36px; width: auto; }
 .jr__grid--5 { grid-template-columns: repeat(5, 1fr); gap: 24px 16px; }
 @media (max-width: 1100px) { .jr__grid--5 { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 760px) { .jr__grid--5 { grid-template-columns: 1fr 1fr; } .jr__grid--5 > .jr__card:first-child { grid-column: 1 / -1; } }
@@ -163,7 +164,7 @@ mapa_museo_boton = _mm.BOTON
 cuerpo = f'''<body>
 <!-- navigation: fixed top bar: wordmark, five section links, Get a pass button; hides on scroll down; full-screen phone menu -->
 <header id="site-nav" class="nav" data-8b-section="navigation">
-  <a class="nav__logo" href="#opening" aria-label="Despierta al Capital, inicio"><img src="assets/web/logo-dac-claro.png" alt="Despierta al Capital" width="856" height="330"></a>
+  <a class="nav__logo" href="#opening" aria-label="Despierta al Capital, inicio"><img src="assets/web/logo-dac-claro.png" alt="Despierta al Capital" width="1000" height="438"></a>
   <nav aria-label="Principal">
     <ul class="nav__list" id="nav-list">
       <li class="nav__item"><a class="m-link m-text-3" href="#manifesto">El porqué</a></li>
